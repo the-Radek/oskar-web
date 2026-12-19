@@ -1,4 +1,3 @@
-'use server';
 import { cookies } from 'next/headers';
 import { getIronSession, IronSession, SessionOptions } from 'iron-session';
 import { loadSecret } from '../utilities/load-secret';

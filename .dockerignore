@@ -1,0 +1,13 @@
+.git
+node_modules
+.next
+coverage
+secrets
+.env*
+!.env.example
+*.pem
+public/galerie
+harvester
+compose.override*.yml
+.claude
+.remember
