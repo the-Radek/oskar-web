@@ -30,9 +30,11 @@ services:
       DB_USERNAME: oskar
       DB_PASSWORD_FILE: /run/secrets/db_password
       GOOGLE_SECRET_FILE: /run/secrets/google_secret
+      AUTH_SECRET_FILE: /run/secrets/auth_secret
     secrets:
       - db_password
       - google_secret
+      - auth_secret
     # Swarm ignores 127.0.0.1 and publishes on all interfaces;
     # external access is blocked by DOCKER-USER rules in /etc/ufw/after.rules
     ports:
@@ -50,6 +52,8 @@ secrets:
     file: '${DB_PASSWORD_FILE:-./secrets/db_password}'
   google_secret:
     file: '${GOOGLE_SECRET_FILE:-./secrets/google_secret}'
+  auth_secret:
+    file: '${AUTH_SECRET_FILE:-./secrets/auth_secret}'
 volumes:
   dbdata:
   gallery:

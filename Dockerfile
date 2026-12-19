@@ -3,9 +3,9 @@
 # ============================================
 
 # IMPORTANT: Node.js Version Maintenance
-# This Dockerfile uses Node.js 24.13.0-slim, which was the latest LTS version at the time of writing.
+# This Dockerfile uses Node.js 24.24.0-slim, which was the latest LTS version at the time of writing.
 # To ensure security and compatibility, regularly update the NODE_VERSION ARG to the latest LTS version.
-ARG NODE_VERSION=24.13.0-slim
+ARG NODE_VERSION=24.24.0-slim
 
 FROM node:${NODE_VERSION} AS dependencies
 
@@ -52,6 +52,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # Generate the Prisma client (creates @/prisma/client, @/prisma/enums, etc.)
 RUN npx prisma generate
+RUN node -p "require('./node_modules/prisma/package.json').version" > prisma.version
 RUN npx esbuild prisma.config.ts \
     --bundle --platform=node --format=esm \
     --packages=external \
@@ -111,12 +112,13 @@ COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 # COPY --from=builder --chown=node:node /app/.next/cache ./.next/cache
 
 # Copy Prisma schema + migrations and install Prisma CLI
-COPY --from=builder --chown=node:node /app/prisma.config.mjs ./
+COPY --from=builder --chown=node:node /app/prisma.config.mjs /app/prisma.version ./
 # Uncomment the following line if the exclude option is supported in your Docker version
 # COPY --from=builder --chown=node:node --exclude='generated' /app/prisma ./prisma/
 COPY --from=builder --chown=node:node /app/prisma/schema.prisma ./prisma/
 COPY --from=builder --chown=node:node /app/prisma/migrations ./prisma/migrations
-RUN npm install prisma --no-save
+# Same version as the lockfile: an unpinned install takes the registry's `latest` tag
+RUN npm install --no-save "prisma@$(cat prisma.version)"
 
 # Switch to non-root user for security best practices
 USER node

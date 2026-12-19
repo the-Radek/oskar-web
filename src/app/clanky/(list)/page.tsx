@@ -9,8 +9,11 @@ export const metadata: Metadata = metadataJson;
 
 export default async function PostsPage({ searchParams }: PageProps<'/clanky'>) {
   const params = await searchParams;
-  const page = Math.max(1, Number(params.page) || 1);
-  const pageSize = Math.min(Number(params.pageSize) || DEFAULT_PAGE_SIZE, Math.max(...PAGE_SIZES));
+  const page = Math.max(1, Math.trunc(Number(params.page)) || 1);
+  const pageSize = Math.min(
+    Math.max(1, Math.trunc(Number(params.pageSize)) || DEFAULT_PAGE_SIZE),
+    Math.max(...PAGE_SIZES),
+  );
 
   return (
     <PostsShell page={page} pageSize={pageSize}>

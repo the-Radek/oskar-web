@@ -3,7 +3,7 @@ import { auth } from '@/lib/auth';
 import { Role } from '@/prisma/enums';
 
 export async function POST(req: Request) {
-  const [body, session] = await Promise.all([req.json(), auth()]);
+  const session = await auth();
   if (!session?.user?.id) {
     return new Response('Unauthorized', { status: 401 });
   }
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    await createPost(session.user.id, body);
+    await createPost(session.user.id, await req.json());
     return new Response('Success', { status: 201 });
   } catch (error) {
     console.error(error);
