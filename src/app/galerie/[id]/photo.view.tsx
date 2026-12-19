@@ -3,7 +3,8 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Lightbox from '@/components/content/Lightbox';
 import type { LightboxProps } from '@/components/content/Lightbox';
-import appConfig from '../../app.config.json';
+// raw json: keeps zod out of client bundle
+import site from '@/config/site.json';
 import { loadImageChunk } from './actions';
 import { ImageFeedDirection } from '@/lib/validators/image-feed';
 import { ImageInfo } from '@/lib/data/image/types';
@@ -16,7 +17,7 @@ interface PhotoViewProps {
   postId?: number;
 }
 
-const pageTitle = (alt: string) => appConfig.titleTemplate.replace('%s', alt);
+const pageTitle = (alt: string) => site.titleTemplate.replace('%s', alt);
 
 export default function PhotoView({ initial, standalone = false, postId }: PhotoViewProps) {
   const router = useRouter();

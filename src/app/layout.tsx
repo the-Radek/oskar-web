@@ -5,12 +5,12 @@ import Footer from '@/components/common/Footer';
 import Header from '@/components/common/Header';
 import MuiProvider from '@/components/common/MuiProvider';
 import { themeColor } from '@/theme/classic';
-import appConfig from './app.config.json';
+import site from '@/config/site';
 import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    template: appConfig.titleTemplate,
+    template: site.titleTemplate,
     default: 'Tábor Oskar',
   },
   description:

@@ -2,6 +2,7 @@ import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import styles from './footer.module.css';
 import Fab from '@mui/material/Fab';
+import site from '@/config/site';
 
 const year = new Date().getFullYear();
 
@@ -12,7 +13,7 @@ export default function Footer() {
       <div className={styles.fabs}>
         <Fab
           color="meta"
-          href="https://www.facebook.com/taborOskar.cz"
+          href={site.contact.social.facebook}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="facebook"
@@ -21,7 +22,7 @@ export default function Footer() {
         </Fab>
         <Fab
           color="meta"
-          href="https://www.instagram.com/tabor_oskar/"
+          href={site.contact.social.instagram}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="instagram"
