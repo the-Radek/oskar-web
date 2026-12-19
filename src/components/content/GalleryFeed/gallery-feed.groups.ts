@@ -1,0 +1,16 @@
+import type { ImageSlot } from '@/lib/data/image/types';
+import type { YearGroup } from './gallery-feed.types';
+
+/**
+ * Splits images (already ordered newest first) into consecutive runs of the same UTC year.
+ */
+export function groupByYear(images: ImageSlot[]) {
+  const groups: YearGroup[] = [];
+  for (const image of images) {
+    const year = new Date(image.createdAt).getUTCFullYear();
+    const last = groups.at(-1);
+    if (last?.year === year) last.images.push(image);
+    else groups.push({ year, images: [image] });
+  }
+  return groups;
+}

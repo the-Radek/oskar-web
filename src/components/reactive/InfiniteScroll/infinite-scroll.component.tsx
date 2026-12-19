@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
 import type { InfiniteScrollProps } from './infinite-scroll.types';
 
 const DEFAULT_ROOT_MARGIN = '800px';
@@ -9,10 +11,10 @@ export default function InfiniteScroll({
   disabled = false,
   rootMargin = DEFAULT_ROOT_MARGIN,
   className,
-  children,
+  loadingLabel = 'Načítání',
+  retryText = 'Zkusit znovu načíst',
 }: InfiniteScrollProps) {
   const sentinel = useRef<HTMLDivElement>(null);
-  const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
 
   /**
@@ -29,13 +31,10 @@ export default function InfiniteScroll({
       async ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        setLoading(true);
         try {
           await onLoadMore();
         } catch {
           if (!cancelled) setFailed(true);
-        } finally {
-          if (!cancelled) setLoading(false);
         }
       },
       { rootMargin },
@@ -45,14 +44,16 @@ export default function InfiniteScroll({
     return () => {
       // cleanup on unmount or when dependencies change
       cancelled = true;
-      setLoading(false);
       observer.disconnect();
     };
   }, [disabled, failed, onLoadMore, rootMargin]);
 
+  const retry = () => setFailed(false);
+
   return (
     <div ref={sentinel} className={className} role="status">
-      {children?.({ loading, failed, retry: () => setFailed(false) })}
+      {!disabled && !failed && <CircularProgress size={28} aria-label={loadingLabel} />}
+      {failed && <Button onClick={retry}>{retryText}</Button>}
     </div>
   );
 }
