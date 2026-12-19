@@ -1,23 +1,23 @@
 {
   "titleTemplate": "%s | Tábor Oskar",
   "season": {
-    "banner": "banner-2026.jpg",
+    "banner": "banner-2027.jpg",
     "turnusy": [
       {
         "title": "TURNUS II.",
-        "from": "2026-07-13",
-        "to": "2026-07-25",
-        "price": 8300,
+        "from": "2027-07-12",
+        "to": "2027-07-24",
+        "price": 8600,
         "phone": "774 907 911",
-        "text": "Na druhý turnus se letos můžete těšit pod vedením Vojty Macháčka, Verči Ilkové, Šárky Večerníkové a Kuby Švihlíka.",
+        "text": "Na druhý turnus se letos můžete těšit pod vedením Vojty Macháčka, Verči Ilkové, Šárky Večerníkové, Kuby Švihlíka a Martina Šramoty.",
         "image": "turnus-2.png",
         "imageAlt": "Turnus 2"
       },
       {
         "title": "TURNUS III.",
-        "from": "2026-07-25",
-        "to": "2026-08-06",
-        "price": 8300,
+        "from": "2027-07-24",
+        "to": "2027-08-05",
+        "price": 8600,
         "phone": "732 350 322",
         "text": "Na třetí turnus se letos můžete těšit pod vedením Aničky Puklové, Vojty Macháčka, Báry Navrátilové a Kačky Weberové.",
         "image": "turnus-3.png",
