@@ -42,3 +42,29 @@
   grid-column: 3;
   justify-content: flex-start;
 }
+
+.titleButton {
+  padding: 0 0.5em;
+  font: inherit;
+  text-transform: none;
+  border-radius: var(--mui-shape-borderRadius, 12px);
+}
+
+.titleButton:disabled {
+  color: inherit;
+}
+
+.picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(var(--mui-spacing, 8px) / 2);
+  max-height: min(20rem, 60vh);
+  padding: var(--mui-spacing, 8px);
+  overflow-y: auto;
+}
+
+.pickerYear {
+  min-width: 4.5em;
+  border-radius: 999px;
+  font-size: 1rem;
+}
