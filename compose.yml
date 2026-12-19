@@ -31,6 +31,8 @@ services:
       DB_PASSWORD_FILE: /run/secrets/db_password
       GOOGLE_SECRET_FILE: /run/secrets/google_secret
       AUTH_SECRET_FILE: /run/secrets/auth_secret
+      # nginx forwards only its own server_name, so the Host header can be trusted
+      AUTH_TRUST_HOST: 'true'
     secrets:
       - db_password
       - google_secret

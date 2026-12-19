@@ -9,7 +9,8 @@ export const metadata: Metadata = metadataJson;
 
 export default async function PostsPage({ searchParams }: PageProps<'/clanky'>) {
   const params = await searchParams;
-  const page = Math.max(1, Math.trunc(Number(params.page)) || 1);
+  const pageParam = Math.trunc(Number(params.page));
+  const page = Number.isSafeInteger(pageParam) && pageParam > 0 ? pageParam : 1;
   const pageSize = Math.min(
     Math.max(1, Math.trunc(Number(params.pageSize)) || DEFAULT_PAGE_SIZE),
     Math.max(...PAGE_SIZES),

@@ -52,7 +52,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # Generate the Prisma client (creates @/prisma/client, @/prisma/enums, etc.)
 RUN npx prisma generate
-RUN node -p "require('./node_modules/prisma/package.json').version" > prisma.version
+# Exact versions of the packages the runtime migration step needs (prisma CLI + config imports)
+RUN node -p "['prisma', '@next/env'].map((p) => p + '@' + require('./node_modules/' + p + '/package.json').version).join(' ')" > prisma-cli.packages
 RUN npx esbuild prisma.config.ts \
     --bundle --platform=node --format=esm \
     --packages=external \
@@ -111,14 +112,14 @@ COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 # cached responses are available immediately on startup, uncomment this line:
 # COPY --from=builder --chown=node:node /app/.next/cache ./.next/cache
 
-# Copy Prisma schema + migrations and install Prisma CLI
-COPY --from=builder --chown=node:node /app/prisma.config.mjs /app/prisma.version ./
-# Uncomment the following line if the exclude option is supported in your Docker version
-# COPY --from=builder --chown=node:node --exclude='generated' /app/prisma ./prisma/
-COPY --from=builder --chown=node:node /app/prisma/schema.prisma ./prisma/
-COPY --from=builder --chown=node:node /app/prisma/migrations ./prisma/migrations
-# Same version as the lockfile: an unpinned install takes the registry's `latest` tag
-RUN npm install --no-save "prisma@$(cat prisma.version)"
+# Prisma CLI for migrations, in its own folder: installing it into /app would re-resolve the
+# whole app dependency tree from the registry and overwrite the traced node_modules.
+WORKDIR /opt/prisma-cli
+COPY --from=builder /app/prisma.config.mjs /app/prisma-cli.packages ./
+COPY --from=builder /app/prisma/schema.prisma ./prisma/
+COPY --from=builder /app/prisma/migrations ./prisma/migrations
+RUN npm install --no-save $(cat prisma-cli.packages)
+WORKDIR /app
 
 # Switch to non-root user for security best practices
 USER node
@@ -127,4 +128,4 @@ USER node
 EXPOSE 3000
 
 # Apply any pending migrations, then start Next.js standalone server
-CMD ["sh", "-c", "npx prisma migrate deploy && exec node server.js"]
+CMD ["sh", "-c", "(cd /opt/prisma-cli && ./node_modules/.bin/prisma migrate deploy) && exec node server.js"]
