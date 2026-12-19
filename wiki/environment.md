@@ -6,7 +6,7 @@ To override docker settings use `compose.override.yml` file. Eg. you can set pas
 
 ## Secrets
 
-Secrets belong to the `secrets` directory. During local development, evironment variables for the server or harvester will not be prepared by docker. They will instead be loaded from the `.env` or `.env.local` file - see provided `.env.example`.
+Secrets belong to the `secrets` directory. `compose.yml` requires `db_password`, `google_secret` and `auth_secret` (`openssl rand -base64 32`); on the server they live in `/opt/oskar/secrets/` and must exist before deploying, otherwise `docker stack deploy` fails. During local development, evironment variables for the server or harvester will not be prepared by docker. They will instead be loaded from the `.env` or `.env.local` file - see provided `.env.example`.
 
 ## Editor
 
