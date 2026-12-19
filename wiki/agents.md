@@ -7,6 +7,7 @@ How the repo is set up for [Claude Code](https://claude.com/claude-code).
 - `.claude/CLAUDE.md` - project map, conventions, working style. Loaded every session.
 - `.claude/*.md` - details the agent reads on demand (components, testing, environment, notes). Written terse, for the agent, not for humans.
 - `harvester/CLAUDE.md` - scraper notes.
+- `docs/features/<YYYY-MM-DD>-<name>/` - intent, plan and spec changes of one feature (`sdlc` skill). The lasting spec of a module is `SPEC.md` in its folder.
 
 Keep them short. Update them when a convention changes, otherwise the agent follows the old one.
 

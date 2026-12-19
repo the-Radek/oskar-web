@@ -15,6 +15,7 @@ Next.js (App Router, TS) site for Tábor Oskar summer camp. MUI, Prisma+Postgres
 - `harvester/` — Python scraper pulling content from the old Oskar site into DB/`public/galerie`. Details: `harvester/CLAUDE.md`.
 - `secrets/` — untracked, one-value-per-file docker secrets (db password, auth secret, google secret). Read via `loadSecret`, never `process.env` directly for these.
 - `wiki/` — human docs: setup, env, db/migrations, guides, libs.
+- `docs/features/<YYYY-MM-DD>-<name>/` — per-change work docs: `intent.md`, `plan.md`, `spec-changes.md` (sdlc). Long-term `SPEC.md` lives in the module folder.
 - `.claude/` — agent-facing docs + skills (this file expands here, not inline).
 
 ## Conventions
