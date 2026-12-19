@@ -1,7 +1,8 @@
 import MapyCz from '@/components/geo/MapyCz';
 import Typography from '@mui/material/Typography';
 import { Metadata } from 'next';
-import appConfig from '../../app.config.json';
+import site from '@/config/site';
+import { formatShortDate } from '@/lib/utilities/format-date';
 import styles from './page.module.css';
 import config from './page.config.json';
 import metadataJson from './metadata.json';
@@ -12,6 +13,11 @@ import List from '@/components/layout/List';
 import OpenNew from '@/components/navigation/OpenNew';
 
 export const metadata: Metadata = metadataJson;
+
+const { turnusy, departure } = site.season;
+const departureDays = new Intl.ListFormat('cs', { type: 'conjunction' }).formatToParts(
+  turnusy.map(({ from }) => `dne ${formatShortDate(from, false)}`),
+);
 
 export default function BeforeDeparturePage() {
   return (
@@ -47,14 +53,19 @@ export default function BeforeDeparturePage() {
             Odjezd na tábor
           </Typography>
           <Typography>
-            Odjíždět budeme <strong>dne 13. 7.</strong> a <strong>dne 25. 7.</strong> z točny
-            autobusů v ulici{' '}
-            <OpenNew href={appConfig.maps.departure}>Oistrachova (Praha 13)</OpenNew> nedaleko
-            zastávky metra Luka (linka B) <strong>ve 12:30</strong>. Prosíme o příchod nejpozději 45
-            minut předem (tzn. 11:45).
+            Odjíždět budeme{' '}
+            {departureDays.map(({ type, value }, index) =>
+              type === 'element' ? <strong key={index}>{value}</strong> : value,
+            )}{' '}
+            z točny autobusů v ulici{' '}
+            <OpenNew href={departure.maps.departure}>{departure.place}</OpenNew> {departure.note} –
+            odjezd <strong>{departure.time}</strong>. Prosíme o příchod nejpozději do{' '}
+            {departure.arrive}.
           </Typography>
-          <Typography gutterBottom>Návrat z tábora je na stejné místo v cca 11:30.</Typography>
-          <MapyCz src={appConfig.maps.departure} />
+          <Typography gutterBottom>
+            Návrat z tábora je na stejné místo kolem {departure.return}.
+          </Typography>
+          <MapyCz src={departure.maps.departure} />
         </section>
         <section>
           <Typography variant="h2">Individuální příjezd na tábor</Typography>
@@ -62,7 +73,7 @@ export default function BeforeDeparturePage() {
             Pokud povezete dítě na tábor, prosíme o příjezd k přední zelené bráně, která je přímo u
             silnice.
           </Typography>
-          <MapyCz src={appConfig.maps.gate} className={styles.map} />
+          <MapyCz src={departure.maps.gate} className={styles.map} />
         </section>
       </div>
     </main>

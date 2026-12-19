@@ -1,0 +1,60 @@
+{
+  "titleTemplate": "%s | Tábor Oskar",
+  "season": {
+    "banner": "banner-2027.jpg",
+    "turnusy": [
+      {
+        "title": "TURNUS II.",
+        "from": "2027-07-12",
+        "to": "2027-07-24",
+        "price": 8600,
+        "phone": "774 907 911",
+        "text": "Na druhý turnus se letos můžete těšit pod vedením Vojty Macháčka, Verči Ilkové, Šárky Večerníkové, Kuby Švihlíka a Martina Šramoty.",
+        "image": "turnus-2.png",
+        "imageAlt": "Turnus 2"
+      },
+      {
+        "title": "TURNUS III.",
+        "from": "2027-07-24",
+        "to": "2027-08-05",
+        "price": 8600,
+        "phone": "732 350 322",
+        "text": "Na třetí turnus se letos můžete těšit pod vedením Aničky Puklové, Vojty Macháčka, Báry Navrátilové a Kačky Weberové.",
+        "image": "turnus-3.png",
+        "imageAlt": "Turnus 3"
+      }
+    ],
+    "departure": {
+      "place": "Oistrachova (Praha 13)",
+      "note": "nedaleko zastávky metra Luka (linka B)",
+      "time": "12:30",
+      "arrive": "11:45",
+      "return": "11:30",
+      "maps": {
+        "departure": "https://mapy.com/s/lecokuhavo",
+        "camp": "https://mapy.com/s/fabumutazu",
+        "gate": "https://mapy.com/s/bedapedaru"
+      }
+    },
+    "docs": {
+      "infection": "/docs/Bezinfekcnost-GDPR.pdf",
+      "medical": "/docs/Lekarsky-posudek.pdf"
+    }
+  },
+  "contact": {
+    "phone": "602 829 892",
+    "email": "spolek.oskar@gmail.com",
+    "chair": { "name": "Anna Puklová", "phone": "732 350 322" },
+    "address": ["Tábor Oskar – Holubí kout", "337 01 Veselá"],
+    "social": {
+      "facebook": "https://www.facebook.com/taborOskar.cz",
+      "instagram": "https://www.instagram.com/tabor_oskar/"
+    }
+  },
+  "sponsors": [
+    { "src": "/logo/PG.png", "alt": "P&G", "width": 300, "height": 300 },
+    { "src": "/logo/Rakova.png", "alt": "Rakova since 1875", "width": 199, "height": 300 },
+    { "src": "/logo/ferdinand.png", "alt": "ferdinand", "width": 992, "height": 137 },
+    { "src": "/logo/mondi.jpg", "alt": "mondi", "width": 300, "height": 122 }
+  ]
+}

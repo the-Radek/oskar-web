@@ -12,9 +12,10 @@ import MapyCz from '@/components/geo/MapyCz';
 import RouterLink from '@/components/navigation/RouterLink';
 import styles from './page.module.css';
 import * as assets from './page.assets';
-import appConfig from '../app.config.json';
 import metadataJson from './metadata.json';
-import config from './page.config.json';
+import site from '@/config/site';
+import { formatShortDate } from '@/lib/utilities/format-date';
+import { assetImage } from '@/lib/utilities/asset-image';
 import Surface from '@/components/layout/Surface';
 import ApplicationButton from '@/components/common/ApplicationButton';
 import ShowIf from '@/components/layout/ShowIf';
@@ -22,7 +23,23 @@ import OskarCard from '@/components/content/OskarCard';
 
 export const metadata: Metadata = metadataJson;
 
-export default function ForApplicantsPage() {
+const { turnusy, departure, docs } = site.season;
+const TURNUS = { one: 'turnus', few: 'turnusy', many: 'turnusu', other: 'turnusů' } as const;
+const turnusWord = TURNUS[new Intl.PluralRules('cs').select(turnusy.length) as keyof typeof TURNUS];
+const price = new Intl.NumberFormat('cs-CZ');
+
+export default async function ForApplicantsPage() {
+  const cards = await Promise.all(
+    turnusy.map(async ({ title, text, imageAlt, from, to, price: amount, image }) => ({
+      title,
+      text,
+      imageAlt,
+      dateRange: `${formatShortDate(from)} - ${formatShortDate(to)}`,
+      price: `${price.format(amount)},-`,
+      image: await assetImage(image),
+    })),
+  );
+
   const actions = (orientation: 'vertical' | 'horizontal') => (
     <ButtonGroup
       variant="contained"
@@ -34,10 +51,10 @@ export default function ForApplicantsPage() {
       <Button component={RouterLink} href="/pro-zajemce/pred-odjezdem">
         Informace před odjezdem
       </Button>
-      <Button href="/docs/Bezinfekcnost-GDPR.pdf" target="_blank" startIcon={<DownloadIcon />}>
+      <Button href={docs.infection} target="_blank" startIcon={<DownloadIcon />}>
         Bezinfekčnost a GDPR
       </Button>
-      <Button href="/docs/Lekarsky-posudek.pdf" target="_blank" startIcon={<DownloadIcon />}>
+      <Button href={docs.medical} target="_blank" startIcon={<DownloadIcon />}>
         Lékařský posudek
       </Button>
     </ButtonGroup>
@@ -47,12 +64,8 @@ export default function ForApplicantsPage() {
     <main>
       <ApplicationButton />
       <div className={styles.cards}>
-        {config.turnusy.map(({ imageKey, ...turnus }) => (
-          <OskarCard
-            key={turnus.title}
-            image={assets[imageKey as keyof typeof assets]}
-            {...turnus}
-          />
+        {cards.map((card) => (
+          <OskarCard key={card.title} {...card} />
         ))}
       </div>
       <Surface className={styles.paper}>
@@ -63,8 +76,8 @@ export default function ForApplicantsPage() {
           className={styles.illustration}
         />
         <p>
-          Letní tábor Oskar nabízí tři turnusy, které jsou určeny pro děti ve věku od 5 do 16 let.
-          Pokud jste už vybrali termín, stačí jen vyplnit{' '}
+          Letní tábor Oskar nabízí {turnusy.length} {turnusWord} určené pro děti ve věku od 5 do 16
+          let. Pokud jste už vybrali termín, stačí jen vyplnit{' '}
           <RouterLink href="/prihlaska">přihlášku</RouterLink>.
         </p>
         <section aria-label="Cena">
@@ -82,16 +95,15 @@ export default function ForApplicantsPage() {
             Odjezd
           </Typography>
           <Typography align="justify" gutterBottom>
-            Odjezdy a příjezdy na tábor Oskar jsou z točny autobusů v ulici Oistrachova (Praha 13)
-            nedaleko zastávky metra Luka (linka B). Podrobné informace o čase odjezdu a příjezdu
-            obdržíte včas emaile.
+            Odjezdy a příjezdy na tábor Oskar jsou z točny autobusů v ulici {departure.place}{' '}
+            {departure.note}. Podrobné informace o čase odjezdu a příjezdu obdržíte včas emaile.
           </Typography>
           <Accordion className={styles.accordion}>
             <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel-content">
               <Typography component="span">Mapa místa odjezdu</Typography>
             </AccordionSummary>
             <AccordionDetails className={styles.details}>
-              <MapyCz src={appConfig.maps.departure} />
+              <MapyCz src={departure.maps.departure} />
             </AccordionDetails>
           </Accordion>
         </section>
