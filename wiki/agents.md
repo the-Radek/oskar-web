@@ -4,7 +4,7 @@ How the repo is set up for [Claude Code](https://claude.com/claude-code).
 
 ## Instructions
 
-- `CLAUDE.md` - project map, conventions, working style. Loaded every session.
+- `.claude/CLAUDE.md` - project map, conventions, working style. Loaded every session.
 - `.claude/*.md` - details the agent reads on demand (components, testing, environment, notes). Written terse, for the agent, not for humans.
 - `harvester/CLAUDE.md` - scraper notes.
 
