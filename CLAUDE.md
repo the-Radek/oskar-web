@@ -36,6 +36,15 @@ Next.js (App Router, TS) site for Tábor Oskar summer camp. MUI, Prisma+Postgres
 - Define how to verify (`tsc`, `eslint`, test, repro) and run it after the change.
 - Non-trivial design: ask all currently independent questions per round, each with recommended answer, until branches resolved. Then wait for go. Small choice: recommendation + main tradeoff.
 
+## Git / worktrees
+
+- User names branch (e.g. `wt module/gallery`) → work on that branch, no new branch.
+- Own branch needed → `<user>/agent/<topic>` (`<user>` = user's first name lowercase, e.g. `radek/agent/year-picker`), never tool default `worktree-*`. Harness worktree tool can't name branch → `git worktree add -b <user>/agent/<topic> .claude/worktrees/<topic> <base>`, then enter by path.
+- Local only: commit + merge locally into target branch (`--ff-only` preferred). No push, no PR unless user asks.
+- Stay in worktree across small follow-ups. Leave only when needed (e.g. git in main checkout for merge).
+- Cleanup (remove worktree + agent branch) only when work done and cleanup expected. Never remove worktree something runs from (dev server sync).
+- Lean history while unpushed: work later undone → reset/drop the commit, no revert pair. Small follow-up fix → amend/fixup into the commit it belongs to, no new commit. Pushed → no rewrite.
+
 ## Commands
 
 - `docker compose up` — db (Postgres) + adminer (:8080), then `npm run dev`.
