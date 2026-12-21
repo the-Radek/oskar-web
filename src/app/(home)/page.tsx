@@ -1,4 +1,3 @@
-import GoogleButton from '@/components/auth/GoogleButton';
 import ApplicationButton from '@/components/common/ApplicationButton';
 import PostListing from '@/components/content/PostListing';
 import { getPostSummaries } from '@/lib/data/post/posts';
@@ -28,7 +27,6 @@ export default async function HomePage() {
           Všechny články
         </Button>
       </section>
-      <GoogleButton />
     </main>
   );
 }
