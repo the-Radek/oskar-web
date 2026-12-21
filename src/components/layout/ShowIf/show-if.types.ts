@@ -7,6 +7,5 @@ export const BREAKPOINTS = {
 export type Breakpoint = keyof typeof BREAKPOINTS;
 
 export type ShowIfProps = { children: React.ReactNode } & (
-  | { below: Breakpoint; above?: Breakpoint }
-  | { above: Breakpoint; below?: Breakpoint }
+  { below: Breakpoint; above?: Breakpoint } | { above: Breakpoint; below?: Breakpoint }
 );

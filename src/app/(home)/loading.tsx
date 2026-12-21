@@ -1,4 +1,3 @@
-import GoogleButton from '@/components/auth/GoogleButton';
 import ApplicationButton from '@/components/common/ApplicationButton';
 import { PostListingSkeleton } from '@/components/content/PostListing';
 import Typography from '@mui/material/Typography';
@@ -25,7 +24,6 @@ export default function HomeLoading() {
           Všechny články
         </Button>
       </section>
-      <GoogleButton />
     </main>
   );
 }

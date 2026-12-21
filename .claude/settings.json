@@ -20,5 +20,19 @@
     "anthropic-skills:google-workspace": "off",
     "anthropic-skills:docx": "off",
     "anthropic-skills:docs": "off"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop-checks.sh\"",
+            "timeout": 300,
+            "statusMessage": "Running checks on changed files..."
+          }
+        ]
+      }
+    ]
   }
 }

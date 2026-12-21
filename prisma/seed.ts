@@ -1,5 +1,5 @@
 /**
- * Fills the gallery with generated test images, or removes them with `--clean`.
+ * Fills the DB with generated test images and articles, or removes them with `--clean`.
  *
  * Rows are owned by the seed user and files live in `public/galerie/_seed/`. Cleaning removes only
  * the seed user's rows and the files they point to, and seeding never overwrites a file.
@@ -14,9 +14,12 @@ import { PrismaClient } from './generated/client';
 
 // src/lib/prisma.ts can't be used here: plain Node can't take named imports from CommonJS @next/env
 nextEnv.loadEnvConfig(process.cwd());
-const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: postgresUrl(true) }) });
+const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString: postgresUrl(true) }),
+});
 
 // .invalid is a reserved domain, so this can never be a real user
+// kept from the gallery-only seed so older seeded rows still get cleaned
 const SEED_EMAIL = 'seed-gallery@example.invalid';
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 const SEED_DIR = '/galerie/_seed';
@@ -38,6 +41,8 @@ const IMAGES_PER_YEAR: Record<number, number> = {
   2016: 55,
   2015: 90,
 };
+const POSTS_PER_YEAR = 3;
+const IMAGES_PER_POST = 12;
 
 let seed = 42;
 function random() {
@@ -66,11 +71,17 @@ function sizeFor(ratio: number) {
     : { width: Math.round(LONG_SIDE * ratio), height: LONG_SIDE };
 }
 
-async function writeNoise(file: string) {
-  const pixels = Buffer.from(
-    Array.from({ length: FILE_SIZE * FILE_SIZE * 3 }, () => Math.floor(random() * 256)),
-  );
-  const png = await sharp(pixels, { raw: { width: FILE_SIZE, height: FILE_SIZE, channels: 3 } })
+// muted channel range keeps the gallery calm to look at
+async function writeSolid(file: string) {
+  const channel = () => 80 + Math.floor(random() * 120);
+  const png = await sharp({
+    create: {
+      width: FILE_SIZE,
+      height: FILE_SIZE,
+      channels: 3,
+      background: { r: channel(), g: channel(), b: channel() },
+    },
+  })
     .png()
     .toBuffer();
   await writeFile(file, png, { flag: 'wx' });
@@ -94,7 +105,14 @@ async function removeEmptyDirs(dir: string) {
 }
 
 async function clean() {
-  const where = { author: { email: SEED_EMAIL }, src: { startsWith: `${SEED_DIR}/` } };
+  const posts = await prisma.post.deleteMany({
+    where: { author: { email: SEED_EMAIL } },
+  });
+  console.log(`Removed ${posts.count} seeded posts.`);
+  const where = {
+    author: { email: SEED_EMAIL },
+    src: { startsWith: `${SEED_DIR}/` },
+  };
   const rows = await prisma.image.findMany({ where, select: { src: true } });
   await Promise.all(rows.map(({ src }) => rm(path.join(PUBLIC_DIR, src), { force: true })));
   await prisma.image.deleteMany({ where });
@@ -104,7 +122,10 @@ async function clean() {
 
 async function assertSeedDirFree() {
   const foreign = await prisma.image.count({
-    where: { src: { startsWith: `${SEED_DIR}/` }, author: { email: { not: SEED_EMAIL } } },
+    where: {
+      src: { startsWith: `${SEED_DIR}/` },
+      author: { email: { not: SEED_EMAIL } },
+    },
   });
   if (foreign > 0) throw new Error(`${foreign} images of other users are in ${SEED_DIR}.`);
   if (!(await isEmptyOrMissing(path.join(PUBLIC_DIR, SEED_DIR)))) {
@@ -126,7 +147,7 @@ async function seedGallery() {
       const day = createdAt.toISOString().slice(0, 10);
       const src = `${SEED_DIR}/${day}/${String(index).padStart(3, '0')}.png`;
       await mkdir(path.join(PUBLIC_DIR, SEED_DIR, day), { recursive: true });
-      await writeNoise(path.join(PUBLIC_DIR, src));
+      await writeSolid(path.join(PUBLIC_DIR, src));
       rows.push({
         src,
         alt: `Testovací fotka ${day} #${index}`,
@@ -138,13 +159,62 @@ async function seedGallery() {
     }
   }
 
-  await prisma.image.createMany({ data: rows });
-  console.log(`Created ${rows.length} seeded images.`);
+  const images = await prisma.image.createManyAndReturn({
+    data: rows,
+    select: { id: true, src: true, createdAt: true },
+  });
+  console.log(`Created ${images.length} seeded images.`);
+  return { user, images };
+}
+
+function postContent(day: string) {
+  return `Den na táboře Oskar, ${day}.
+
+## Dopoledne
+
+Ráno jsme vyrazili na **výpravu** k rybníku. Cestou jsme hráli hru na *zvědy* a hledali stopy.
+
+- snídaně u ohně
+- etapová hra
+- koupání
+
+## Odpoledne
+
+Odpoledne jsme stavěli přístřešky a večer zpívali u táboráku.`;
+}
+
+/** Per year, one post for each of the days with the most images; the day's photos become its gallery. */
+async function seedPosts(authorId: string, images: { id: number; src: string; createdAt: Date }[]) {
+  const byDay = Map.groupBy(images, ({ src }) => src.split('/').at(-2)!);
+  const byYear = Map.groupBy([...byDay.entries()], ([day]) => day.slice(0, 4));
+  let count = 0;
+  for (const days of byYear.values()) {
+    const busiest = days.sort((a, b) => b[1].length - a[1].length).slice(0, POSTS_PER_YEAR);
+    for (const [day, dayImages] of busiest) {
+      const [cover, ...gallery] = dayImages.slice(0, IMAGES_PER_POST + 1);
+      await prisma.post.create({
+        data: {
+          title: `Táborový den ${day}`,
+          content: postContent(day),
+          published: true,
+          authorId,
+          createdAt: cover.createdAt,
+          imageId: cover.id,
+          images: { connect: gallery.map(({ id }) => ({ id })) },
+        },
+      });
+      count++;
+    }
+  }
+  console.log(`Created ${count} seeded posts.`);
 }
 
 try {
   await clean();
-  if (!process.argv.includes('--clean')) await seedGallery();
+  if (!process.argv.includes('--clean')) {
+    const { user, images } = await seedGallery();
+    await seedPosts(user.id, images);
+  }
 } finally {
   await prisma.$disconnect();
 }
