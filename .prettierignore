@@ -1,0 +1,5 @@
+# agent files, not project code
+.agents/
+.claude/
+.remember/
+CLAUDE.local.md

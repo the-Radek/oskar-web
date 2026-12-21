@@ -35,41 +35,41 @@ Browser tab title. `%s` is replaced by the page name. Example: `"%s | Tábor Osk
 
 ### `season` — changes every year
 
-| Field | Meaning | Example |
-|---|---|---|
-| `banner` | Header image, file in `src/assets/img/` | `"banner-2027.jpg"` |
-| `turnusy` | List of camp sessions, in the order shown on the website. Number of sessions in texts is counted from this list. | |
-| `turnusy[].title` | Session name, also the label of its phone on the Kontakty page | `"TURNUS II."` |
-| `turnusy[].from`, `.to` | First and last day, format `YYYY-MM-DD`, `to` not before `from`. Departure days on the "Před odjezdem" page are taken from `from`. | `"2026-07-13"` |
-| `turnusy[].price` | Price in CZK, number only, no spaces | `8300` |
-| `turnusy[].phone` | Phone to the camp during this session (Kontakty page) | `"774 907 911"` |
-| `turnusy[].text` | Short description, e.g. who leads the session | |
-| `turnusy[].image` | Card picture, file in `src/assets/img/` | `"turnus-2.png"` |
-| `turnusy[].imageAlt` | Picture description for blind users | `"Turnus 2"` |
-| `departure.place` | Departure place, shown as a map link | `"Oistrachova (Praha 13)"` |
-| `departure.note` | How to get there | `"nedaleko zastávky metra Luka (linka B)"` |
-| `departure.time` | Bus departure time, `HH:MM` | `"12:30"` |
-| `departure.arrive` | Latest arrival of parents with children | `"11:45"` |
-| `departure.return` | Approximate return time (same place) | `"11:30"` |
-| `departure.maps.departure` | Mapy.com share link of the departure place | `"https://mapy.com/s/…"` |
-| `departure.maps.camp` | Mapy.com link of the camp | |
-| `departure.maps.gate` | Mapy.com link of the gate for individual arrival | |
-| `docs.infection` | Form "Bezinfekčnost a GDPR", file in `public/docs/` | `"/docs/Bezinfekcnost-GDPR.pdf"` |
-| `docs.medical` | Form "Lékařský posudek", file in `public/docs/` | `"/docs/Lekarsky-posudek.pdf"` |
+| Field                      | Meaning                                                                                                                            | Example                                    |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `banner`                   | Header image, file in `src/assets/img/`                                                                                            | `"banner-2027.jpg"`                        |
+| `turnusy`                  | List of camp sessions, in the order shown on the website. Number of sessions in texts is counted from this list.                   |                                            |
+| `turnusy[].title`          | Session name, also the label of its phone on the Kontakty page                                                                     | `"TURNUS II."`                             |
+| `turnusy[].from`, `.to`    | First and last day, format `YYYY-MM-DD`, `to` not before `from`. Departure days on the "Před odjezdem" page are taken from `from`. | `"2026-07-13"`                             |
+| `turnusy[].price`          | Price in CZK, number only, no spaces                                                                                               | `8300`                                     |
+| `turnusy[].phone`          | Phone to the camp during this session (Kontakty page)                                                                              | `"774 907 911"`                            |
+| `turnusy[].text`           | Short description, e.g. who leads the session                                                                                      |                                            |
+| `turnusy[].image`          | Card picture, file in `src/assets/img/`                                                                                            | `"turnus-2.png"`                           |
+| `turnusy[].imageAlt`       | Picture description for blind users                                                                                                | `"Turnus 2"`                               |
+| `departure.place`          | Departure place, shown as a map link                                                                                               | `"Oistrachova (Praha 13)"`                 |
+| `departure.note`           | How to get there                                                                                                                   | `"nedaleko zastávky metra Luka (linka B)"` |
+| `departure.time`           | Bus departure time, `HH:MM`                                                                                                        | `"12:30"`                                  |
+| `departure.arrive`         | Latest arrival of parents with children                                                                                            | `"11:45"`                                  |
+| `departure.return`         | Approximate return time (same place)                                                                                               | `"11:30"`                                  |
+| `departure.maps.departure` | Mapy.com share link of the departure place                                                                                         | `"https://mapy.com/s/…"`                   |
+| `departure.maps.camp`      | Mapy.com link of the camp                                                                                                          |                                            |
+| `departure.maps.gate`      | Mapy.com link of the gate for individual arrival                                                                                   |                                            |
+| `docs.infection`           | Form "Bezinfekčnost a GDPR", file in `public/docs/`                                                                                | `"/docs/Bezinfekcnost-GDPR.pdf"`           |
+| `docs.medical`             | Form "Lékařský posudek", file in `public/docs/`                                                                                    | `"/docs/Lekarsky-posudek.pdf"`             |
 
 Map links: on mapy.com click **Share** → copy the short link.
 
 ### `contact` — rarely changes
 
-| Field | Meaning | Example |
-|---|---|---|
-| `phone` | Main phone (also the camp site operator) | `"602 829 892"` |
-| `email` | Main e-mail | `"spolek.oskar@gmail.com"` |
-| `chair.name` | Chair of the association | `"Anna Puklová"` |
-| `chair.phone` | Chair's phone | `"732 350 322"` |
-| `address` | Postal address for letters, one line per item. The website inserts the child's name line after the first line. | `["Tábor Oskar – Holubí kout", "337 01 Veselá"]` |
-| `social.facebook` | Facebook page URL (footer) | |
-| `social.instagram` | Instagram profile URL (footer) | |
+| Field              | Meaning                                                                                                        | Example                                          |
+| ------------------ | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `phone`            | Main phone (also the camp site operator)                                                                       | `"602 829 892"`                                  |
+| `email`            | Main e-mail                                                                                                    | `"spolek.oskar@gmail.com"`                       |
+| `chair.name`       | Chair of the association                                                                                       | `"Anna Puklová"`                                 |
+| `chair.phone`      | Chair's phone                                                                                                  | `"732 350 322"`                                  |
+| `address`          | Postal address for letters, one line per item. The website inserts the child's name line after the first line. | `["Tábor Oskar – Holubí kout", "337 01 Veselá"]` |
+| `social.facebook`  | Facebook page URL (footer)                                                                                     |                                                  |
+| `social.instagram` | Instagram profile URL (footer)                                                                                 |                                                  |
 
 Phone format: `"602 829 892"` (spaces optional, no `+420` needed).
 
@@ -77,20 +77,20 @@ Phone format: `"602 829 892"` (spaces optional, no `+420` needed).
 
 List of sponsor logos on the Kontakty page, in display order.
 
-| Field | Meaning | Example |
-|---|---|---|
-| `src` | Logo file in `public/logo/` | `"/logo/PG.png"` |
-| `alt` | Sponsor name | `"P&G"` |
-| `width`, `height` | Logo size in pixels (file properties) | `300`, `300` |
+| Field             | Meaning                               | Example          |
+| ----------------- | ------------------------------------- | ---------------- |
+| `src`             | Logo file in `public/logo/`           | `"/logo/PG.png"` |
+| `alt`             | Sponsor name                          | `"P&G"`          |
+| `width`, `height` | Logo size in pixels (file properties) | `300`, `300`     |
 
 To remove a sponsor, delete its `{ … }` item (and the comma before it).
 
 ## Files
 
-| Kind | Folder | Referenced as |
-|---|---|---|
+| Kind                     | Folder            | Referenced as                       |
+| ------------------------ | ----------------- | ----------------------------------- |
 | Banner, session pictures | `src/assets/img/` | file name only, `"banner-2027.jpg"` |
-| Sponsor logos | `public/logo/` | `"/logo/name.png"` |
-| PDF forms | `public/docs/` | `"/docs/name.pdf"` |
+| Sponsor logos            | `public/logo/`    | `"/logo/name.png"`                  |
+| PDF forms                | `public/docs/`    | `"/docs/name.pdf"`                  |
 
 Upload on GitHub: open the folder → **Add file** → **Upload files** → commit to `master`. Then update `site.json` (upload first, otherwise the build fails on a missing file).
