@@ -1,12 +1,24 @@
 {
-  "enabledPlugins": {
-    "typescript-lsp@claude-plugins-official": true,
-    "context7@anthropic-plugin-directory": true,
-    "security-guidance@claude-plugins-official": true
-  },
   "attribution": {
     "commit": "",
     "pr": "",
     "sessionUrl": false
+  },
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "ponytail@ponytail": true,
+    "remember@claude-plugins-official": true,
+    "base@agentic": true,
+    "sdlc@agentic": true,
+    "claude-security-plugin@anthropic-plugin-directory": true
+  },
+  "skillOverrides": {
+    "anthropic-skills:xlsx": "name-only",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:pdf": "name-only",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:docs": "off"
   }
 }
