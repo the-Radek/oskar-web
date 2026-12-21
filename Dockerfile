@@ -52,8 +52,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # Generate the Prisma client (creates @/prisma/client, @/prisma/enums, etc.)
 RUN npx prisma generate
-# Exact versions of the packages the runtime migration step needs (prisma CLI + config imports)
-RUN node -p "['prisma', '@next/env'].map((p) => p + '@' + require('./node_modules/' + p + '/package.json').version).join(' ')" > prisma-cli.packages
+# prisma-cli/ (runtime migration CLI) must pin the same versions as the app's lockfile
+RUN node -e "const d = require('./prisma-cli/package.json').dependencies; \
+  for (const [p, v] of Object.entries(d)) { const i = require('./node_modules/' + p + '/package.json').version; \
+  if (i !== v) { console.error('prisma-cli/package.json: ' + p + ' ' + v + ' != ' + i + '; bump it and its lockfile'); process.exit(1); } }"
 RUN npx esbuild prisma.config.ts \
     --bundle --platform=node --format=esm \
     --packages=external \
@@ -115,10 +117,12 @@ COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 # Prisma CLI for migrations, in its own folder: installing it into /app would re-resolve the
 # whole app dependency tree from the registry and overwrite the traced node_modules.
 WORKDIR /opt/prisma-cli
-COPY --from=builder /app/prisma.config.mjs /app/prisma-cli.packages ./
+COPY --from=builder /app/prisma.config.mjs /app/.npmrc /app/prisma-cli/package.json /app/prisma-cli/package-lock.json ./
 COPY --from=builder /app/prisma/schema.prisma ./prisma/
 COPY --from=builder /app/prisma/migrations ./prisma/migrations
-RUN npm install --no-save $(cat prisma-cli.packages)
+# Lockfile + project .npmrc (ignore-scripts); install scripts run only for the pinned Prisma engines download
+RUN npm ci --no-audit --no-fund \
+  && npm rebuild prisma @prisma/engines --ignore-scripts=false
 WORKDIR /app
 
 # Switch to non-root user for security best practices
